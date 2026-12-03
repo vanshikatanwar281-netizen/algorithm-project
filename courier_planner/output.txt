@@ -1,0 +1,38 @@
+
+=== COURIER PLANNING PROTOTYPE ===
+Vehicle capacity: 12 weight units
+
+1) PARCEL PRIORITY (merge sort)
+   P02: deadline=1, priority=5, weight=3, value=24, destination=B
+   P04: deadline=1, priority=4, weight=2, value=18, destination=D
+   P01: deadline=2, priority=3, weight=4, value=30, destination=A
+   P06: deadline=2, priority=3, weight=3, value=28, destination=E
+   P03: deadline=3, priority=2, weight=5, value=40, destination=C
+   P05: deadline=4, priority=1, weight=6, value=45, destination=B
+   P07: deadline=5, priority=2, weight=2, value=16, destination=C
+
+2) PACKING PLAN (0/1 knapsack DP)
+   Selected: P04, P06, P03, P07
+   Total weight: 12/12
+   Total value: 102
+   DP table: rows = parcels considered; columns = capacity 0..C
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24]
+    [0, 0, 18, 24, 24, 42, 42, 42, 42, 42, 42, 42, 42]
+    [0, 0, 18, 24, 30, 42, 48, 54, 54, 72, 72, 72, 72]
+    [0, 0, 18, 28, 30, 46, 52, 58, 70, 76, 82, 82, 100]
+    [0, 0, 18, 28, 30, 46, 52, 58, 70, 76, 86, 92, 100]
+    [0, 0, 18, 28, 30, 46, 52, 58, 70, 76, 86, 92, 100]
+    [0, 0, 18, 28, 34, 46, 52, 62, 70, 76, 86, 92, 102]
+
+3) ROUTE PLAN
+   Selected delivery points: C, D, E
+   Approximate stop order: DEPOT -> C -> D -> E -> DEPOT
+   Road-level shortest-path sequence: DEPOT -> C -> D -> E -> DEPOT
+   Total route distance (including return): 26
+
+4) RUNTIME (single demo run; varies by computer)
+   Merge sort:       0.000021 seconds
+   Knapsack DP:      0.000036 seconds
+   Dijkstra runs:    0.001631 seconds
+   Nearest neighbor: 0.000019 seconds
